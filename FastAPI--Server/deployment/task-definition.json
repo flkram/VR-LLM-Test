@@ -1,0 +1,64 @@
+{
+  "family": "vr-agents-backend",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "executionRoleArn": "arn:aws:iam::__ACCOUNT_ID__:role/vr-agents-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::__ACCOUNT_ID__:role/vr-agents-ecs-task-role",
+  "containerDefinitions": [
+    {
+      "name": "vr-agents-backend",
+      "image": "__IMAGE_URI__",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8000,
+          "protocol": "tcp",
+          "name": "http"
+        }
+      ],
+      "environment": [
+        {"name": "AWS_REGION", "value": "us-east-1"},
+        {"name": "DEPLOYMENT_LABEL", "value": "ecs"},
+        {"name": "DEFAULT_CHAT_MODEL", "value": "nova-micro"},
+        {"name": "BEDROCK_NOVA_MICRO_MODEL_ID", "value": "amazon.nova-micro-v1:0"},
+        {"name": "BEDROCK_CLAUDE_SONNET_MODEL_ID", "value": "anthropic.claude-sonnet-4-5-20250929-v1:0"},
+        {"name": "BEDROCK_NOVA_SONIC_MODEL_ID", "value": "amazon.nova-sonic-v1:0"},
+        {"name": "CHAT_TEMPERATURE", "value": "0.7"},
+        {"name": "CHAT_MAX_TOKENS", "value": "160"},
+        {"name": "SONIC_INPUT_SAMPLE_RATE_HZ", "value": "16000"},
+        {"name": "SONIC_OUTPUT_SAMPLE_RATE_HZ", "value": "24000"},
+        {"name": "SONIC_VOICE_ID", "value": "matthew"},
+        {"name": "SONIC_RESPONSE_FORMAT", "value": "wav"},
+        {"name": "BACKEND_HOST", "value": "0.0.0.0"},
+        {"name": "BACKEND_PORT", "value": "8000"},
+        {"name": "LATENCY_LOG_ENABLED", "value": "true"},
+        {"name": "LATENCY_LOG_DIR", "value": "/app/data/latency_logs"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/vr-agents-backend",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      },
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python -c 'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen(\"http://127.0.0.1:8000/health\", timeout=4).status==200 else 1)'"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 20
+      }
+    }
+  ]
+}

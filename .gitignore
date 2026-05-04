@@ -1,0 +1,18 @@
+.vscode/
+.venv/
+.env
+.claude/
+
+# Godot 4+ specific ignores
+.godot/
+
+# Android custom build: keep source/template files visible, ignore generated output.
+GoDot--Client/android/build/
+
+
+# Python caches
+__pycache__/
+*.pyc
+
+# macOS noise
+.DS_Store

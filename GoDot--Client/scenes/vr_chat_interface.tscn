@@ -1,0 +1,1042 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vr_chat.gd" id="1_jj2e6"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_8g5cs"]
+size = Vector2(0.92, 0.78)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mntel"]
+viewport_path = NodePath("Viewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4xpv"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_mntel")
+
+[sub_resource type="BoxMesh" id="BoxMesh_d6ahh"]
+size = Vector3(0.934, 0.794, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ilf4r"]
+transparency = 1
+albedo_color = Color(1, 0.18, 0.13, 0)
+emission_enabled = true
+emission = Color(1, 0.18, 0.13, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_rv3vr"]
+size = Vector3(1.236, 0.418, 0.012)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2u34"]
+albedo_color = Color(0.05, 0.07, 0.13, 1)
+emission_enabled = true
+emission = Color(0.08, 0.28, 0.6, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t5orh"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vmf06"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ykvvh"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iea64"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m8ur6"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sq7sb"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1dbk"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6dthm"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_giaw2"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ymm23"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jwf7d"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rp4sg"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ufg53"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a8pky"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_205us"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kw1m5"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p56ey"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdj1l"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jt6bn"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_re8lx"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ueuja"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ns7x"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yi8jn"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhvj2"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0oh5"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j1ffx"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wckey"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oan61"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j3p6e"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yda5s"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ynvv"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_comm4"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fyqah"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oqqhh"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cs5uq"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ut48"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x1v1c"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lq8x2"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oo07b"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l7ico"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_impoc"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3bj4"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_spi2t"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8d7cd"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ephcb"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iq068"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7jdvm"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4v1m"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cd07o"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gymna"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aus2a"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbmpt"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q30iw"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nh4og"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0vyft"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_24h0j"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f53kb"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ho5o"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vjos6"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jii1"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nlgxm"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nnkgk"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjanh"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a1dqu"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qqvah"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u27e6"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ipt1w"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d4nd8"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2v5i5"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kplw1"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8c1fq"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4o18"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_enbn4"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h5xk7"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_78g84"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e0wib"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iefwg"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hwgj4"]
+albedo_color = Color(0.18, 0.23, 0.34, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lcgdj"]
+size = Vector3(0.102, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kf6ue"]
+size = Vector3(0.1, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22vy2"]
+albedo_color = Color(0.11, 0.16, 0.28, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1le2f"]
+size = Vector3(0.501, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ob3dp"]
+size = Vector3(0.499, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_au4lv"]
+albedo_color = Color(0.11, 0.16, 0.28, 1)
+metallic = 0.18
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aeoem"]
+size = Vector3(0.249, 0.082, 0.042)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fmo5v"]
+size = Vector3(0.247, 0.08, 0.026)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6edfu"]
+albedo_color = Color(0.11, 0.16, 0.28, 1)
+metallic = 0.18
+roughness = 0.45
+
+[node name="VRChatInterface" type="Node3D" unique_id=1520088200]
+script = ExtResource("1_jj2e6")
+
+[node name="Viewport" type="SubViewport" parent="." unique_id=1038811873]
+transparent_bg = true
+size = Vector2i(760, 720)
+render_target_update_mode = 4
+
+[node name="Background" type="ColorRect" parent="Viewport" unique_id=1011932899]
+offset_right = 760.0
+offset_bottom = 720.0
+color = Color(0.03, 0.04, 0.09, 0.97)
+
+[node name="TitleBackground" type="ColorRect" parent="Viewport" unique_id=1055602985]
+offset_right = 760.0
+offset_bottom = 76.0
+color = Color(0.36, 0.08, 0.08, 0.9)
+
+[node name="TitleLabel" type="Label" parent="Viewport" unique_id=1219375625]
+offset_left = 16.0
+offset_top = 9.0
+offset_right = 342.0
+offset_bottom = 68.0
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+text = "Chat with"
+vertical_alignment = 1
+
+[node name="LeftModelArrow" type="Label" parent="Viewport"]
+offset_left = 356.0
+offset_top = 12.0
+offset_right = 394.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModelLabel" type="Label" parent="Viewport"]
+offset_left = 398.0
+offset_top = 12.0
+offset_right = 704.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(1, 0.91, 0.68, 1)
+text = "claude opus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightModelArrow" type="Label" parent="Viewport"]
+offset_left = 708.0
+offset_top = 12.0
+offset_right = 746.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 1)
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="Viewport" unique_id=15733700]
+offset_top = 76.0
+offset_right = 760.0
+offset_bottom = 78.0
+color = Color(1, 0.25, 0.22, 0.55)
+
+[node name="HistoryLabel" type="RichTextLabel" parent="Viewport" unique_id=1000145766]
+offset_left = 8.0
+offset_top = 84.0
+offset_right = 752.0
+offset_bottom = 658.0
+theme_override_font_sizes/normal_font_size = 19
+bbcode_enabled = true
+
+[node name="InputBackground" type="ColorRect" parent="Viewport" unique_id=774990398]
+offset_left = 4.0
+offset_top = 664.0
+offset_right = 756.0
+offset_bottom = 712.0
+color = Color(0.07, 0.09, 0.16, 1)
+
+[node name="InputLabel" type="Label" parent="Viewport" unique_id=802008535]
+offset_left = 12.0
+offset_top = 671.0
+offset_right = 748.0
+offset_bottom = 711.0
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+vertical_alignment = 1
+clip_text = true
+
+[node name="DisplayMesh" type="MeshInstance3D" parent="." unique_id=880422715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("QuadMesh_8g5cs")
+surface_material_override/0 = SubResource("StandardMaterial3D_p4xpv")
+
+[node name="DisplayBorder" type="MeshInstance3D" parent="." unique_id=2086412956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, -0.005)
+mesh = SubResource("BoxMesh_d6ahh")
+surface_material_override/0 = SubResource("StandardMaterial3D_ilf4r")
+
+[node name="KeyboardRoot" type="Node3D" parent="." unique_id=1479956492]
+transform = Transform3D(1, 0, 0, 0, 0.92718387, 0.37460658, 0, -0.37460658, 0.92718387, 0, 0.78, 0.18)
+
+[node name="KeyboardBackplate" type="MeshInstance3D" parent="KeyboardRoot" unique_id=1487746539]
+mesh = SubResource("BoxMesh_rv3vr")
+surface_material_override/0 = SubResource("StandardMaterial3D_g2u34")
+
+[node name="Key_Q" type="Area3D" parent="KeyboardRoot" unique_id=1609384118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5535, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_Q" unique_id=2068380418]
+shape = SubResource("BoxShape3D_t5orh")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_Q" unique_id=1504696248]
+mesh = SubResource("BoxMesh_vmf06")
+surface_material_override/0 = SubResource("StandardMaterial3D_ykvvh")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_Q" unique_id=1651798001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "Q"
+font_size = 10
+outline_size = 3
+
+[node name="Key_W" type="Area3D" parent="KeyboardRoot" unique_id=542857901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4305, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_W" unique_id=1772268384]
+shape = SubResource("BoxShape3D_iea64")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_W" unique_id=109332711]
+mesh = SubResource("BoxMesh_m8ur6")
+surface_material_override/0 = SubResource("StandardMaterial3D_sq7sb")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_W" unique_id=112129451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "W"
+font_size = 10
+outline_size = 3
+
+[node name="Key_E" type="Area3D" parent="KeyboardRoot" unique_id=1681831568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3075, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_E" unique_id=1951191625]
+shape = SubResource("BoxShape3D_d1dbk")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_E" unique_id=70962914]
+mesh = SubResource("BoxMesh_6dthm")
+surface_material_override/0 = SubResource("StandardMaterial3D_giaw2")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_E" unique_id=1525174755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "E"
+font_size = 10
+outline_size = 3
+
+[node name="Key_R" type="Area3D" parent="KeyboardRoot" unique_id=692257016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1845, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_R" unique_id=1996717315]
+shape = SubResource("BoxShape3D_ymm23")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_R" unique_id=706159560]
+mesh = SubResource("BoxMesh_jwf7d")
+surface_material_override/0 = SubResource("StandardMaterial3D_rp4sg")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_R" unique_id=896290962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "R"
+font_size = 10
+outline_size = 3
+
+[node name="Key_T" type="Area3D" parent="KeyboardRoot" unique_id=1345750751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_T" unique_id=732839624]
+shape = SubResource("BoxShape3D_ufg53")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_T" unique_id=757232120]
+mesh = SubResource("BoxMesh_a8pky")
+surface_material_override/0 = SubResource("StandardMaterial3D_205us")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_T" unique_id=2067313472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "T"
+font_size = 10
+outline_size = 3
+
+[node name="Key_Y" type="Area3D" parent="KeyboardRoot" unique_id=1851651577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0615, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_Y" unique_id=329974646]
+shape = SubResource("BoxShape3D_kw1m5")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_Y" unique_id=2105709582]
+mesh = SubResource("BoxMesh_p56ey")
+surface_material_override/0 = SubResource("StandardMaterial3D_qdj1l")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_Y" unique_id=1256939280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "Y"
+font_size = 10
+outline_size = 3
+
+[node name="Key_U" type="Area3D" parent="KeyboardRoot" unique_id=188099664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1845, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_U" unique_id=1983218677]
+shape = SubResource("BoxShape3D_jt6bn")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_U" unique_id=856794174]
+mesh = SubResource("BoxMesh_re8lx")
+surface_material_override/0 = SubResource("StandardMaterial3D_ueuja")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_U" unique_id=708244878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "U"
+font_size = 10
+outline_size = 3
+
+[node name="Key_I" type="Area3D" parent="KeyboardRoot" unique_id=1305487282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3075, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_I" unique_id=861956187]
+shape = SubResource("BoxShape3D_7ns7x")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_I" unique_id=980526275]
+mesh = SubResource("BoxMesh_yi8jn")
+surface_material_override/0 = SubResource("StandardMaterial3D_dhvj2")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_I" unique_id=1615409974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "I"
+font_size = 10
+outline_size = 3
+
+[node name="Key_O" type="Area3D" parent="KeyboardRoot" unique_id=1045970849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4305, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_O" unique_id=660608345]
+shape = SubResource("BoxShape3D_v0oh5")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_O" unique_id=323716781]
+mesh = SubResource("BoxMesh_j1ffx")
+surface_material_override/0 = SubResource("StandardMaterial3D_wckey")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_O" unique_id=1402921019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "O"
+font_size = 10
+outline_size = 3
+
+[node name="Key_P" type="Area3D" parent="KeyboardRoot" unique_id=478339642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5535, 0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_P" unique_id=1832818323]
+shape = SubResource("BoxShape3D_oan61")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_P" unique_id=1628719925]
+mesh = SubResource("BoxMesh_j3p6e")
+surface_material_override/0 = SubResource("StandardMaterial3D_yda5s")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_P" unique_id=791854679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "P"
+font_size = 10
+outline_size = 3
+
+[node name="Key_A" type="Area3D" parent="KeyboardRoot" unique_id=1721077653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_A" unique_id=1275973633]
+shape = SubResource("BoxShape3D_7ynvv")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_A" unique_id=1281805254]
+mesh = SubResource("BoxMesh_comm4")
+surface_material_override/0 = SubResource("StandardMaterial3D_fyqah")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_A" unique_id=575129790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "A"
+font_size = 10
+outline_size = 3
+
+[node name="Key_S" type="Area3D" parent="KeyboardRoot" unique_id=981491102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.369, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_S" unique_id=514804914]
+shape = SubResource("BoxShape3D_oqqhh")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_S" unique_id=618941707]
+mesh = SubResource("BoxMesh_cs5uq")
+surface_material_override/0 = SubResource("StandardMaterial3D_5ut48")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_S" unique_id=1361712118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "S"
+font_size = 10
+outline_size = 3
+
+[node name="Key_D" type="Area3D" parent="KeyboardRoot" unique_id=652252722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.246, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_D" unique_id=697844968]
+shape = SubResource("BoxShape3D_x1v1c")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_D" unique_id=376479224]
+mesh = SubResource("BoxMesh_lq8x2")
+surface_material_override/0 = SubResource("StandardMaterial3D_oo07b")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_D" unique_id=1010003109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "D"
+font_size = 10
+outline_size = 3
+
+[node name="Key_F" type="Area3D" parent="KeyboardRoot" unique_id=1615573956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.123, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_F" unique_id=1894257553]
+shape = SubResource("BoxShape3D_l7ico")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_F" unique_id=1071336455]
+mesh = SubResource("BoxMesh_impoc")
+surface_material_override/0 = SubResource("StandardMaterial3D_k3bj4")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_F" unique_id=2046854407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "F"
+font_size = 10
+outline_size = 3
+
+[node name="Key_G" type="Area3D" parent="KeyboardRoot" unique_id=232437693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.938894e-18, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_G" unique_id=641375882]
+shape = SubResource("BoxShape3D_spi2t")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_G" unique_id=810825702]
+mesh = SubResource("BoxMesh_8d7cd")
+surface_material_override/0 = SubResource("StandardMaterial3D_ephcb")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_G" unique_id=1285163186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "G"
+font_size = 10
+outline_size = 3
+
+[node name="Key_H" type="Area3D" parent="KeyboardRoot" unique_id=1137892906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.123, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_H" unique_id=1202206203]
+shape = SubResource("BoxShape3D_iq068")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_H" unique_id=1257643744]
+mesh = SubResource("BoxMesh_7jdvm")
+surface_material_override/0 = SubResource("StandardMaterial3D_m4v1m")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_H" unique_id=1389619579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "H"
+font_size = 10
+outline_size = 3
+
+[node name="Key_J" type="Area3D" parent="KeyboardRoot" unique_id=308282056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.246, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_J" unique_id=170311442]
+shape = SubResource("BoxShape3D_cd07o")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_J" unique_id=324911637]
+mesh = SubResource("BoxMesh_gymna")
+surface_material_override/0 = SubResource("StandardMaterial3D_aus2a")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_J" unique_id=1747667541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "J"
+font_size = 10
+outline_size = 3
+
+[node name="Key_K" type="Area3D" parent="KeyboardRoot" unique_id=1934002798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.369, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_K" unique_id=13605819]
+shape = SubResource("BoxShape3D_pbmpt")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_K" unique_id=661223404]
+mesh = SubResource("BoxMesh_q30iw")
+surface_material_override/0 = SubResource("StandardMaterial3D_nh4og")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_K" unique_id=720982252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "K"
+font_size = 10
+outline_size = 3
+
+[node name="Key_L" type="Area3D" parent="KeyboardRoot" unique_id=1148876950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492, 0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_L" unique_id=751085710]
+shape = SubResource("BoxShape3D_0vyft")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_L" unique_id=1783022301]
+mesh = SubResource("BoxMesh_24h0j")
+surface_material_override/0 = SubResource("StandardMaterial3D_f53kb")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_L" unique_id=2085916537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "L"
+font_size = 10
+outline_size = 3
+
+[node name="Key_Z" type="Area3D" parent="KeyboardRoot" unique_id=1275457084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4305, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_Z" unique_id=1467167792]
+shape = SubResource("BoxShape3D_1ho5o")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_Z" unique_id=1897464975]
+mesh = SubResource("BoxMesh_vjos6")
+surface_material_override/0 = SubResource("StandardMaterial3D_0jii1")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_Z" unique_id=1112295779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "Z"
+font_size = 10
+outline_size = 3
+
+[node name="Key_X" type="Area3D" parent="KeyboardRoot" unique_id=1165545118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3075, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_X" unique_id=1761156605]
+shape = SubResource("BoxShape3D_nlgxm")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_X" unique_id=726427795]
+mesh = SubResource("BoxMesh_nnkgk")
+surface_material_override/0 = SubResource("StandardMaterial3D_jjanh")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_X" unique_id=203217877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "X"
+font_size = 10
+outline_size = 3
+
+[node name="Key_C" type="Area3D" parent="KeyboardRoot" unique_id=1277515808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1845, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_C" unique_id=1340989833]
+shape = SubResource("BoxShape3D_a1dqu")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_C" unique_id=70254933]
+mesh = SubResource("BoxMesh_qqvah")
+surface_material_override/0 = SubResource("StandardMaterial3D_u27e6")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_C" unique_id=1954110136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "C"
+font_size = 10
+outline_size = 3
+
+[node name="Key_V" type="Area3D" parent="KeyboardRoot" unique_id=837416693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_V" unique_id=104172785]
+shape = SubResource("BoxShape3D_ipt1w")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_V" unique_id=1895282306]
+mesh = SubResource("BoxMesh_d4nd8")
+surface_material_override/0 = SubResource("StandardMaterial3D_2v5i5")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_V" unique_id=736839024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "V"
+font_size = 10
+outline_size = 3
+
+[node name="Key_B" type="Area3D" parent="KeyboardRoot" unique_id=1008493047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0615, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_B" unique_id=1399618491]
+shape = SubResource("BoxShape3D_kplw1")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_B" unique_id=1867844589]
+mesh = SubResource("BoxMesh_8c1fq")
+surface_material_override/0 = SubResource("StandardMaterial3D_k4o18")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_B" unique_id=149044509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "B"
+font_size = 10
+outline_size = 3
+
+[node name="Key_N" type="Area3D" parent="KeyboardRoot" unique_id=1977579276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1845, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_N" unique_id=1328656359]
+shape = SubResource("BoxShape3D_enbn4")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_N" unique_id=1926385387]
+mesh = SubResource("BoxMesh_h5xk7")
+surface_material_override/0 = SubResource("StandardMaterial3D_78g84")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_N" unique_id=2005618352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "N"
+font_size = 10
+outline_size = 3
+
+[node name="Key_M" type="Area3D" parent="KeyboardRoot" unique_id=300589061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3075, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_M" unique_id=200405592]
+shape = SubResource("BoxShape3D_e0wib")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_M" unique_id=1708903042]
+mesh = SubResource("BoxMesh_iefwg")
+surface_material_override/0 = SubResource("StandardMaterial3D_hwgj4")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_M" unique_id=532550269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "M"
+font_size = 10
+outline_size = 3
+
+[node name="Key_⌫" type="Area3D" parent="KeyboardRoot" unique_id=1020253550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4305, -0.0515, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_⌫" unique_id=1626598267]
+shape = SubResource("BoxShape3D_lcgdj")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_⌫" unique_id=1142451974]
+mesh = SubResource("BoxMesh_kf6ue")
+surface_material_override/0 = SubResource("StandardMaterial3D_22vy2")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_⌫" unique_id=1588656624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "⌫"
+font_size = 10
+outline_size = 3
+
+[node name="Key_SPACE" type="Area3D" parent="KeyboardRoot" unique_id=2107884973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, -0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_SPACE" unique_id=1066917151]
+shape = SubResource("BoxShape3D_1le2f")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_SPACE" unique_id=1350685164]
+mesh = SubResource("BoxMesh_ob3dp")
+surface_material_override/0 = SubResource("StandardMaterial3D_au4lv")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_SPACE" unique_id=403611205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "SPACE"
+font_size = 10
+outline_size = 3
+
+[node name="Key_SEND" type="Area3D" parent="KeyboardRoot" unique_id=1176084229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.261, -0.1545, 0.021)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KeyboardRoot/Key_SEND" unique_id=742901773]
+shape = SubResource("BoxShape3D_aeoem")
+
+[node name="Keycap" type="MeshInstance3D" parent="KeyboardRoot/Key_SEND" unique_id=871572637]
+mesh = SubResource("BoxMesh_fmo5v")
+surface_material_override/0 = SubResource("StandardMaterial3D_6edfu")
+
+[node name="Label3D" type="Label3D" parent="KeyboardRoot/Key_SEND" unique_id=480644174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.016)
+modulate = Color(0.92, 0.92, 0.98, 1)
+outline_modulate = Color(0, 0, 0, 0.7)
+text = "SEND"
+font_size = 10
+outline_size = 3

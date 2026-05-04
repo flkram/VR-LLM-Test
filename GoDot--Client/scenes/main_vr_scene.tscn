@@ -1,0 +1,309 @@
+[gd_scene format=3 uid="uid://cs5isojvncimp"]
+
+[ext_resource type="Script" uid="uid://c8ronrwfvly8m" path="res://scripts/vr_player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dm37vmq7xorns" path="res://scripts/interaction_ray.gd" id="2_ray"]
+[ext_resource type="PackedScene" path="res://scenes/vr_chat_interface.tscn" id="5_chat"]
+[ext_resource type="PackedScene" path="res://scenes/character_npc.tscn" id="6_character"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_proc"]
+sky_top_color = Color(0.0509804, 0.0784314, 0.117647, 1)
+sky_horizon_color = Color(0.262745, 0.380392, 0.541176, 1)
+sky_curve = 0.18
+ground_bottom_color = Color(0.0156863, 0.027451, 0.0588235, 1)
+ground_horizon_color = Color(0.121569, 0.184314, 0.305882, 1)
+sun_angle_max = 60.0
+sun_curve = 0.2
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_proc")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.298039, 0.337255, 0.466667, 1)
+ambient_light_sky_contribution = 0.55
+ambient_light_energy = 0.85
+tonemap_mode = 2
+tonemap_exposure = 1.05
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 1.4
+glow_enabled = true
+glow_intensity = 0.4
+glow_strength = 0.85
+glow_bloom = 0.18
+fog_enabled = true
+fog_light_color = Color(0.219608, 0.290196, 0.4, 1)
+fog_density = 0.012
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.015
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+size = Vector3(9, 0.2, 9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.105882, 0.137255, 0.196078, 1)
+metallic = 0.18
+metallic_specular = 0.6
+roughness = 0.42
+emission_enabled = true
+emission = Color(0.0156863, 0.0470588, 0.0784314, 1)
+emission_energy_multiplier = 0.4
+uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(9, 0.2, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_ceiling"]
+size = Vector3(9, 0.2, 9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ceiling"]
+albedo_color = Color(0.0509804, 0.0666667, 0.0941176, 1)
+metallic = 0.05
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_wall_long"]
+size = Vector3(9, 3.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall_accent"]
+albedo_color = Color(0.0509804, 0.0823529, 0.184314, 1)
+metallic = 0.25
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.121569, 0.376471, 0.654902, 1)
+emission_energy_multiplier = 0.85
+
+[sub_resource type="BoxShape3D" id="Shape_wall_long"]
+size = Vector3(9, 3.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall_dark"]
+albedo_color = Color(0.0823529, 0.105882, 0.156863, 1)
+metallic = 0.05
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.027451, 0.0470588, 0.0823529, 1)
+emission_energy_multiplier = 0.18
+
+[sub_resource type="BoxMesh" id="Mesh_wall_side"]
+size = Vector3(0.2, 3.2, 9)
+
+[sub_resource type="BoxShape3D" id="Shape_wall_side"]
+size = Vector3(0.2, 3.2, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_strip"]
+size = Vector3(8.2, 0.06, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_strip_warm"]
+shading_mode = 0
+albedo_color = Color(1, 0.694118, 0.282353, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_strip_cool"]
+shading_mode = 0
+albedo_color = Color(0.337255, 0.811765, 1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_strip_side"]
+size = Vector3(0.08, 0.06, 8.2)
+
+[sub_resource type="BoxMesh" id="Mesh_holopanel"]
+size = Vector3(2.4, 1.4, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_panel_glass"]
+transparency = 1
+albedo_color = Color(0.0509804, 0.819608, 1, 0.45)
+metallic = 0.7
+roughness = 0.05
+emission_enabled = true
+emission = Color(0.247059, 0.760784, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="BoxMesh" id="Mesh_pedestal"]
+size = Vector3(1.4, 0.18, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pedestal"]
+albedo_color = Color(0.137255, 0.176471, 0.243137, 1)
+metallic = 0.65
+roughness = 0.32
+emission_enabled = true
+emission = Color(0.0509804, 0.117647, 0.196078, 1)
+emission_energy_multiplier = 0.32
+
+[sub_resource type="CylinderMesh" id="Mesh_pedestal_riser"]
+top_radius = 0.55
+bottom_radius = 0.65
+height = 0.22
+radial_segments = 32
+
+[sub_resource type="CapsuleShape3D" id="Shape_player"]
+radius = 0.25
+height = 1.2
+
+[node name="MainVRScene" type="Node3D" unique_id=1948058566]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1762195277]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1506019763]
+transform = Transform3D(0.7880108, -0.5221106, 0.32625088, 0, 0.52991927, 0.8480481, -0.6156615, -0.668271, 0.4175821, 0, 4, 0)
+light_color = Color(0.952941, 0.94902, 0.882353, 1)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="." unique_id=1123796229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 2.6, 2.6)
+light_color = Color(0.49, 0.69, 1, 1)
+light_energy = 0.6
+omni_range = 7.0
+
+[node name="AccentLight" type="OmniLight3D" parent="." unique_id=463698123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.4, -2.4)
+light_color = Color(1, 0.65, 0.35, 1)
+light_energy = 0.55
+omni_range = 6.5
+
+[node name="StageSpot" type="SpotLight3D" parent="." unique_id=25482350]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.4, -0.1)
+light_color = Color(0.78, 0.88, 1, 1)
+light_energy = 1.6
+shadow_enabled = true
+spot_range = 6.5
+spot_attenuation = 1.6
+spot_angle = 38.0
+
+[node name="Room" type="Node3D" parent="." unique_id=1880734572]
+
+[node name="Floor" type="StaticBody3D" parent="Room" unique_id=387434266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Room/Floor" unique_id=576194634]
+mesh = SubResource("Mesh_floor")
+surface_material_override/0 = SubResource("Mat_floor")
+
+[node name="FloorCollider" type="CollisionShape3D" parent="Room/Floor" unique_id=2118109091]
+shape = SubResource("Shape_floor")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room" unique_id=1973843277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("Mesh_ceiling")
+surface_material_override/0 = SubResource("Mat_ceiling")
+
+[node name="NorthWall" type="StaticBody3D" parent="Room" unique_id=708807316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -4.5)
+
+[node name="NorthWallMesh" type="MeshInstance3D" parent="Room/NorthWall" unique_id=1631446572]
+mesh = SubResource("Mesh_wall_long")
+surface_material_override/0 = SubResource("Mat_wall_accent")
+
+[node name="NorthWallCollider" type="CollisionShape3D" parent="Room/NorthWall" unique_id=2078960095]
+shape = SubResource("Shape_wall_long")
+
+[node name="SouthWall" type="StaticBody3D" parent="Room" unique_id=670314604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4.5)
+
+[node name="SouthWallMesh" type="MeshInstance3D" parent="Room/SouthWall" unique_id=1783260968]
+mesh = SubResource("Mesh_wall_long")
+surface_material_override/0 = SubResource("Mat_wall_dark")
+
+[node name="SouthWallCollider" type="CollisionShape3D" parent="Room/SouthWall" unique_id=1992145431]
+shape = SubResource("Shape_wall_long")
+
+[node name="EastWall" type="StaticBody3D" parent="Room" unique_id=1699418597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.6, 0)
+
+[node name="EastWallMesh" type="MeshInstance3D" parent="Room/EastWall" unique_id=490799132]
+mesh = SubResource("Mesh_wall_side")
+surface_material_override/0 = SubResource("Mat_wall_dark")
+
+[node name="EastWallCollider" type="CollisionShape3D" parent="Room/EastWall" unique_id=50391550]
+shape = SubResource("Shape_wall_side")
+
+[node name="WestWall" type="StaticBody3D" parent="Room" unique_id=570168831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.6, 0)
+
+[node name="WestWallMesh" type="MeshInstance3D" parent="Room/WestWall" unique_id=1657741157]
+mesh = SubResource("Mesh_wall_side")
+surface_material_override/0 = SubResource("Mat_wall_dark")
+
+[node name="WestWallCollider" type="CollisionShape3D" parent="Room/WestWall" unique_id=2085230632]
+shape = SubResource("Shape_wall_side")
+
+[node name="LightStripFront" type="MeshInstance3D" parent="Room" unique_id=470149139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -4.4)
+mesh = SubResource("Mesh_strip")
+surface_material_override/0 = SubResource("Mat_strip_warm")
+
+[node name="LightStripBack" type="MeshInstance3D" parent="Room" unique_id=650499176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 4.4)
+mesh = SubResource("Mesh_strip")
+surface_material_override/0 = SubResource("Mat_strip_cool")
+
+[node name="LightStripEast" type="MeshInstance3D" parent="Room" unique_id=1566204512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 3.05, 0)
+mesh = SubResource("Mesh_strip_side")
+surface_material_override/0 = SubResource("Mat_strip_cool")
+
+[node name="LightStripWest" type="MeshInstance3D" parent="Room" unique_id=90727354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 3.05, 0)
+mesh = SubResource("Mesh_strip_side")
+surface_material_override/0 = SubResource("Mat_strip_warm")
+
+[node name="HoloPanelLeft" type="MeshInstance3D" parent="Room" unique_id=1919387145]
+transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, -3.6, 1.6, -2.6)
+mesh = SubResource("Mesh_holopanel")
+surface_material_override/0 = SubResource("Mat_panel_glass")
+
+[node name="HoloPanelRight" type="MeshInstance3D" parent="Room" unique_id=1800785453]
+transform = Transform3D(0.93969, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.93969, 3.6, 1.6, -2.6)
+mesh = SubResource("Mesh_holopanel")
+surface_material_override/0 = SubResource("Mat_panel_glass")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Room" unique_id=2125236272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("Mesh_pedestal")
+surface_material_override/0 = SubResource("Mat_pedestal")
+
+[node name="PedestalRiser" type="MeshInstance3D" parent="Room" unique_id=402181878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+mesh = SubResource("Mesh_pedestal_riser")
+surface_material_override/0 = SubResource("Mat_pedestal")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=94193788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+script = ExtResource("1_player")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="Player" unique_id=1783392013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_player")
+
+[node name="DesktopCamera3D" type="Camera3D" parent="Player" unique_id=1232410067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+current = true
+
+[node name="XROrigin3D" type="XROrigin3D" parent="Player" unique_id=1786221696]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="Player/XROrigin3D" unique_id=1527748988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+current = true
+
+[node name="InteractionRay" type="RayCast3D" parent="Player/XROrigin3D/XRCamera3D" unique_id=648777576]
+script = ExtResource("2_ray")
+
+[node name="PromptLabel" type="Label3D" parent="Player/XROrigin3D/XRCamera3D" unique_id=996714470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, -1)
+visible = false
+modulate = Color(0.92549, 0.956863, 0.996078, 1)
+text = "Hold A to talk"
+font_size = 38
+
+[node name="LeftController" type="XRController3D" parent="Player/XROrigin3D" unique_id=1933363173]
+tracker = &"left_hand"
+
+[node name="RightController" type="XRController3D" parent="Player/XROrigin3D" unique_id=1166164274]
+tracker = &"right_hand"
+
+[node name="CharacterNPC" parent="." instance=ExtResource("6_character")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+visible = false
+
+[node name="VRChatInterface" parent="." unique_id=1864429684 instance=ExtResource("5_chat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012420416, -0.0034749508, 0.0018656254)

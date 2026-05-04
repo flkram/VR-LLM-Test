@@ -1,0 +1,99 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_interactable.gd" id="1_character"]
+[ext_resource type="PackedScene" path="res://assets/models/CesiumMan.glb" id="2_cesiumman"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_character"]
+radius = 0.36
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+shading_mode = 1
+albedo_color = Color(0.12, 0.69, 1, 0.5)
+emission_enabled = true
+emission = Color(0.3, 0.82, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ring"]
+top_radius = 0.66
+bottom_radius = 0.66
+height = 0.018
+radial_segments = 64
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shadow"]
+transparency = 1
+shading_mode = 1
+albedo_color = Color(0, 0, 0, 0.34)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shadow"]
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_status"]
+shading_mode = 1
+albedo_color = Color(1, 0.38, 0.38, 1)
+
+[node name="CharacterNPC" type="StaticBody3D"]
+script = ExtResource("1_character")
+idle_text = "Hold A to talk with nova sonic"
+thinking_text = "Thinking..."
+speaking_text = "Listen"
+temporary_interaction_enabled = false
+native_tts_enabled = false
+server_tts_fallback_enabled = false
+
+[node name="CharacterVisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterVisualHuman" parent="CharacterVisualRoot" instance=ExtResource("2_cesiumman")]
+scale = Vector3(0.96, 0.96, 0.96)
+
+[node name="HumanKeyLight" type="SpotLight3D" parent="."]
+transform = Transform3D(0.891007, -0.209389, 0.403558, 0, 0.887011, 0.461749, -0.45399, -0.411415, 0.79031, -0.85, 2.65, 1.55)
+light_color = Color(1, 0.913725, 0.819608, 1)
+light_energy = 1.2
+shadow_enabled = true
+spot_range = 4.0
+spot_attenuation = 1.1
+spot_angle = 32.0
+spot_angle_attenuation = 0.82
+
+[node name="HumanRimLight" type="OmniLight3D" parent="."]
+position = Vector3(0.72, 1.75, -0.62)
+light_color = Color(0.55, 0.78, 1, 1)
+light_energy = 0.72
+omni_range = 2.4
+
+[node name="ContactShadow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.25, 0, 0, 0, -4.371139e-08, 1, 0, -0.78, -4.371139e-08, 0, -0.065, 0.01)
+mesh = SubResource("CylinderMesh_shadow")
+surface_material_override/0 = SubResource("StandardMaterial3D_shadow")
+
+[node name="CharacterCollider" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("CapsuleShape3D_character")
+
+[node name="DialogueLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.35, 0)
+modulate = Color(0.984314, 0.913725, 0.72549, 1)
+outline_modulate = Color(0, 0, 0, 0.55)
+text = "Hold A to talk with nova sonic"
+font_size = 44
+outline_size = 12
+
+[node name="StatusPanel" type="Label3D" parent="."]
+position = Vector3(0, 2.05, 0)
+visible = false
+modulate = Color(1, 0.388235, 0.388235, 1)
+outline_modulate = Color(0, 0, 0, 0.6)
+font_size = 30
+outline_size = 8
+
+[node name="RecordingRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.05, 0)
+visible = false
+mesh = SubResource("CylinderMesh_ring")
+surface_material_override/0 = SubResource("StandardMaterial3D_ring")
