@@ -22,6 +22,12 @@ from .config import SETTINGS
 
 _LOG_LOCK = threading.Lock()
 
+_SAFE_TOKEN_CHARS = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.")
+
+
+def _safe_path_token(value: str) -> str:
+    return "".join(c for c in value if c in _SAFE_TOKEN_CHARS).lstrip(".")
+
 
 @dataclass
 class StageTiming:
@@ -110,11 +116,12 @@ def write_trace(trace: LatencyTrace) -> Optional[Path]:
     log_dir.mkdir(parents=True, exist_ok=True)
 
     alias = str(trace.metadata.get("model_alias") or "").strip()
+    deployment = _safe_path_token(trace.deployment_label) or "unknown"
     if alias:
-        sanitized = alias.replace("/", "-").replace(" ", "-")
-        log_name = f"{trace.deployment_label}-{sanitized}.jsonl"
+        sanitized = _safe_path_token(alias) or "unknown"
+        log_name = f"{deployment}-{sanitized}.jsonl"
     else:
-        log_name = f"{trace.deployment_label}.jsonl"
+        log_name = f"{deployment}.jsonl"
 
     log_file = log_dir / log_name
     line = json.dumps(trace.as_dict(), separators=(",", ":"))

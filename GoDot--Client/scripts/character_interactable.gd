@@ -83,6 +83,7 @@ func _ready() -> void:
 	_recorder.name = "MicrophoneRecorder"
 	if _backend != null:
 		_recorder.set("max_seconds", _backend.record_max_seconds)
+		_recorder.set("target_sample_rate", _backend.record_sample_rate)
 	add_child(_recorder)
 	_recorder.connect("recording_started", _on_recording_started)
 	_recorder.connect("level_changed", _on_recording_level)
@@ -275,18 +276,12 @@ func _on_converse_completed(
 		return
 
 	var media_type: String = _get_header(headers, "Content-Type").to_lower()
-	var transcript: String = _get_header(headers, "X-Transcript")
+	var transcript: String = _get_header(headers, "X-User-Transcript")
 	var reply: String = _get_header(headers, "X-Reply-Text")
 	var total_ms: String = _get_header(headers, "X-Latency-Total-Ms")
-	var stt_ms: String = _get_header(headers, "X-Latency-Transcribe-Ms")
-	var llm_ms: String = _get_header(headers, "X-Latency-LLM-Ms")
-	if llm_ms.is_empty():
-		llm_ms = _get_header(headers, "X-Latency-Bedrock-Ms")
-	var tts_ms: String = _get_header(headers, "X-Latency-Polly-Ms")
+	var sonic_ms: String = _get_header(headers, "X-Latency-Nova-Sonic-Ms")
 
-	print("Converse OK. total=%s ms (stt=%s, llm=%s, tts=%s)" % [
-		total_ms, stt_ms, llm_ms, tts_ms,
-	])
+	print("Converse OK. total=%s ms (nova_sonic=%s)" % [total_ms, sonic_ms])
 
 	if body.is_empty():
 		if not reply.is_empty() and _speak_or_request_audio(reply):
@@ -313,7 +308,9 @@ func _on_converse_completed(
 	else:
 		_set_dialogue(speaking_text)
 
-	var stream: AudioStream = _build_audio_stream(media_type, body)
+	var sample_rate_header := _get_header(headers, "X-Audio-Sample-Rate")
+	var sample_rate_hint := sample_rate_header.to_int() if not sample_rate_header.is_empty() else 0
+	var stream: AudioStream = _build_audio_stream(media_type, body, sample_rate_hint)
 	if stream == null:
 		_mode = MODE_IDLE
 		_set_dialogue("Could not decode the agent's audio reply.")
@@ -368,7 +365,9 @@ func _on_speech_completed(
 		return
 
 	var media_type := _get_header(headers, "Content-Type").to_lower()
-	var stream := _build_audio_stream(media_type, body)
+	var sample_rate_header := _get_header(headers, "X-Audio-Sample-Rate")
+	var sample_rate_hint := sample_rate_header.to_int() if not sample_rate_header.is_empty() else 0
+	var stream := _build_audio_stream(media_type, body, sample_rate_hint)
 	if stream == null:
 		_mode = MODE_IDLE
 		_set_status("")
@@ -384,7 +383,7 @@ func _on_speech_completed(
 	_audio_player.play()
 
 
-func _build_audio_stream(media_type: String, body: PackedByteArray) -> AudioStream:
+func _build_audio_stream(media_type: String, body: PackedByteArray, sample_rate_hint: int = 0) -> AudioStream:
 	if media_type.begins_with("audio/mpeg") or media_type == "audio/mp3":
 		var mp3 := AudioStreamMP3.new()
 		mp3.data = body
@@ -396,10 +395,9 @@ func _build_audio_stream(media_type: String, body: PackedByteArray) -> AudioStre
 		var wav := AudioStreamWAV.new()
 		wav.data = body
 		wav.format = AudioStreamWAV.FORMAT_16_BITS
-		wav.mix_rate = 24000
+		wav.mix_rate = sample_rate_hint if sample_rate_hint > 0 else 24000
 		wav.stereo = false
 		return wav
-	# Fallback: Polly defaults to mp3.
 	var fallback := AudioStreamMP3.new()
 	fallback.data = body
 	return fallback

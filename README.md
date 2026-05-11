@@ -41,7 +41,7 @@ timing without a second round trip.
 
 ```bash
 cd FastAPI--Server
-python3.14 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env       # set AWS_REGION + DEFAULT_CHAT_MODEL etc.
 python run.py              # listens on 0.0.0.0:8000
@@ -88,9 +88,8 @@ the shipped synthetic dataset with `scripts/generate_latency_data.py`,
 capture real traces with `scripts/run_latency.py`, and aggregate them
 into the report's markdown summary with `scripts/analyze_latency.py`.
 
-## Generated documents (`docs/`)
+### Research Paper/Report
 
-[`docs/Final_Report.docx`](docs/Final_Report.docx) (IEEE-style paper),
-[`docs/Reflection.docx`](docs/Reflection.docx) (rubric reflection), and
-[`docs/README.docx`](docs/README.docx) are all regenerated from this
-repo by [`docs/build_docx.py`](docs/build_docx.py).
+The [final research paper](Research-Paper.pdf) uses this project as an
+experimental testbed for measuring LLM latency in VR applications. It
+compares end-to-end response times across local and AWS ECS deployments, evaluates Bedrock-backed text and speech interactions, and discusses how model and infrastructure choices affect the responsiveness of real-time VR conversational systems.

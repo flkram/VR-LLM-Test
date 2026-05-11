@@ -36,6 +36,9 @@ DEFAULT_CLAUDE_SONNET_ID = "anthropic.claude-sonnet-4-5-20250929-v1:0"
 CHAT_MODELS = ("nova-micro", "claude-sonnet-4.5")
 S2S_MODELS = ("nova-sonic",)
 
+ALLOWED_DEPLOYMENT_LABELS = frozenset({"local", "ecs"})
+ALLOWED_LATENCY_MODEL_ALIASES = frozenset(CHAT_MODELS + S2S_MODELS)
+
 
 def _env(name: str, default: str = "") -> str:
     return (os.getenv(name) or default).strip()

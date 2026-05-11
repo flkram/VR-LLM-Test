@@ -22,6 +22,7 @@ signal recording_failed(reason: String)
 
 @export var bus_name := "VRMicrophone"
 @export var max_seconds := 12.0
+@export var target_sample_rate := 16000  # AWS Transcribe / Nova Sonic want 16 kHz mono.
 
 var _bus_index: int = -1
 var _capture_effect: AudioEffectCapture
@@ -87,12 +88,20 @@ func stop_recording() -> void:
 		recording_failed.emit("No microphone audio was captured.")
 		return
 
-	var sample_rate := _input_sample_rate
+	var capture_rate := _input_sample_rate
 	if _capture_effect != null:
-		sample_rate = AudioServer.get_mix_rate() as int
-	var wav_bytes := WavWriter.write_pcm16(_captured_frames, sample_rate, true)
-	print("MicrophoneRecorder: captured %d frames (%.2fs, %d bytes)" % [
+		capture_rate = AudioServer.get_mix_rate() as int
+	var output_frames := _captured_frames
+	var output_rate := capture_rate
+	if target_sample_rate > 0 and capture_rate > 0 and capture_rate != target_sample_rate:
+		output_frames = _resample_linear(_captured_frames, capture_rate, target_sample_rate)
+		output_rate = target_sample_rate
+	var wav_bytes := WavWriter.write_pcm16(output_frames, output_rate, true)
+	print("MicrophoneRecorder: captured %d frames @ %d Hz, wrote %d frames @ %d Hz (%.2fs, %d bytes)" % [
 		_captured_frames.size(),
+		capture_rate,
+		output_frames.size(),
+		output_rate,
 		duration_seconds,
 		wav_bytes.size(),
 	])
@@ -152,6 +161,26 @@ func _drain_capture_buffer() -> void:
 	if frames.is_empty():
 		return
 	_captured_frames.append_array(frames)
+
+
+func _resample_linear(frames: PackedVector2Array, src_rate: int, dst_rate: int) -> PackedVector2Array:
+	if frames.is_empty() or src_rate == dst_rate:
+		return frames
+	var src_count := frames.size()
+	var dst_count := int(float(src_count) * float(dst_rate) / float(src_rate))
+	if dst_count <= 1:
+		return frames
+	var out := PackedVector2Array()
+	out.resize(dst_count)
+	var step := float(src_count - 1) / float(dst_count - 1)
+	for i in range(dst_count):
+		var src_pos := float(i) * step
+		var idx := int(src_pos)
+		var frac := src_pos - float(idx)
+		var a := frames[idx]
+		var b := frames[idx + 1] if idx + 1 < src_count else a
+		out[i] = a.lerp(b, frac)
+	return out
 
 
 func _emit_level() -> void:

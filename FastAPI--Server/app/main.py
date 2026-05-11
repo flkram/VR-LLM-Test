@@ -13,12 +13,21 @@ speech-to-speech directly.
 """
 from __future__ import annotations
 
+import asyncio
 import json
 from typing import Dict, List
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 
-from .config import SETTINGS, UnsupportedModelError, resolve_chat_model_id
+MAX_CONVERSE_AUDIO_BYTES = 5 * 1024 * 1024  # 5 MB — well above a 12s 16 kHz mono PCM upload.
+
+from .config import (
+    ALLOWED_DEPLOYMENT_LABELS,
+    ALLOWED_LATENCY_MODEL_ALIASES,
+    SETTINGS,
+    UnsupportedModelError,
+    resolve_chat_model_id,
+)
 from .latency import LatencyTrace, new_trace, write_trace
 from .schemas import (
     ChatRequest,
@@ -135,9 +144,14 @@ async def converse_voice(
     the server - the client uploads the user's WAV, the request is forwarded
     to Bedrock Nova Sonic, and the synthesized audio reply streams back.
     """
-    audio_bytes = await audio.read()
+    audio_bytes = await audio.read(MAX_CONVERSE_AUDIO_BYTES + 1)
     if not audio_bytes:
         raise HTTPException(status_code=400, detail="audio file was empty.")
+    if len(audio_bytes) > MAX_CONVERSE_AUDIO_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail=f"audio upload exceeds {MAX_CONVERSE_AUDIO_BYTES} byte limit.",
+        )
 
     trace = new_trace("converse")
     trace.add_metadata(
@@ -154,7 +168,9 @@ async def converse_voice(
             model_id=SETTINGS.nova_sonic_model_id,
             audio_bytes=len(audio_bytes),
         ) as stage:
-            reply = converse_audio(audio_bytes, media_format=media_format)
+            reply = await asyncio.to_thread(
+                converse_audio, audio_bytes, media_format=media_format
+            )
             stage.metadata["audio_out_bytes"] = len(reply.audio)
             stage.metadata["transcript_chars"] = len(reply.transcript)
     except NovaSonicError as exc:
@@ -189,15 +205,25 @@ def latency_summary(deployment: str = "", model: str = "") -> LatencySummary:
     With no args, summarizes the current deployment's combined log. With
     ``deployment=ecs&model=nova-micro`` it reads ``ecs-nova-micro.jsonl``.
     """
-    label = (deployment or SETTINGS.deployment_label).strip()
-    alias = (model or "").strip()
+    label = (deployment or SETTINGS.deployment_label).strip().lower()
+    alias = (model or "").strip().lower()
+    allowed_labels = ALLOWED_DEPLOYMENT_LABELS | {SETTINGS.deployment_label.lower()}
+    if label not in allowed_labels:
+        raise HTTPException(
+            status_code=400,
+            detail=f"unknown deployment {label!r}; expected one of: "
+            + ", ".join(sorted(allowed_labels)),
+        )
+    if alias and alias not in ALLOWED_LATENCY_MODEL_ALIASES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"unknown model alias {alias!r}; expected one of: "
+            + ", ".join(sorted(ALLOWED_LATENCY_MODEL_ALIASES)),
+        )
+
     log_dir = SETTINGS.latency_log_dir
-
-    if alias:
-        log_file = log_dir / f"{label}-{alias}.jsonl"
-    else:
-        log_file = log_dir / f"{label}.jsonl"
-
+    log_name = f"{label}-{alias}.jsonl" if alias else f"{label}.jsonl"
+    log_file = log_dir / log_name
     summary_label = f"{label}-{alias}" if alias else label
 
     if not log_file.exists():

@@ -3,6 +3,14 @@
 .env
 .claude/
 
+# Bare venvs created with `python -m venv .` (no `.venv/` prefix).
+FastAPI--Server/bin/
+FastAPI--Server/lib/
+FastAPI--Server/lib64
+FastAPI--Server/include/
+FastAPI--Server/pyvenv.cfg
+FastAPI--Server/share/
+
 # Godot 4+ specific ignores
 .godot/
 

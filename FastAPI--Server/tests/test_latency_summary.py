@@ -32,6 +32,13 @@ def test_latency_summary_aggregates_after_chat_calls(client):
     assert body["stages"]["bedrock"]["samples"] == 3.0
 
 
+def test_latency_summary_rejects_path_traversal(client):
+    resp = client.get("/api/v1/latency/summary?deployment=../../etc&model=passwd")
+    assert resp.status_code == 400
+    resp = client.get("/api/v1/latency/summary?deployment=test&model=../etc")
+    assert resp.status_code == 400
+
+
 def test_latency_summary_isolates_models(client):
     client.post("/api/v1/chat", json={"messages": _msgs(), "model": "nova-micro"})
     client.post("/api/v1/chat", json={"messages": _msgs(), "model": "claude-sonnet-4.5"})

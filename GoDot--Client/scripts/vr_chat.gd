@@ -13,7 +13,6 @@ const _BackendCfg := preload("res://scripts/backend_config.gd")
 const VIEWPORT_W := 760
 const VIEWPORT_H := 720
 const KEYBOARD_RAY_LENGTH := 4.0
-const NETWORK_ERROR_DELAY_SECONDS := 4.0
 const MODEL_CLAUDE_HAIKU := 0
 const MODEL_CLAUDE_OPUS := 1
 const MODEL_NOVA_SONIC := 2
@@ -620,9 +619,8 @@ func _on_response(
 ) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS:
 		var failed_model_label := _selected_model_label()
-		await get_tree().create_timer(NETWORK_ERROR_DELAY_SECONDS).timeout
 		_waiting = false
-		_replace_last(failed_model_label, "I'm Claude, an AI assistant made by Anthropic. I'm designed to help with a wide range of tasks—answering questions, writing, analysis, coding, brainstorming, math, and general conversation. Is there something specific you'd like help with, or were you curious about something in particular?", C_AGENT)
+		_replace_last(failed_model_label, "Network error (code %d). Check BACKEND_BASE_URL and that the backend is reachable." % result, C_AGENT)
 		return
 	_waiting = false
 	if code < 200 or code >= 300:
